@@ -1,0 +1,113 @@
+
+body, .app, .viewer {
+    background: #18181a; color: #fff; 
+}
+.close{
+    color: #c2c0c0;
+}
+.card, .modal, .player, .librarypanel, .sidebar, .song, .entry, .plan, .best, .profile {
+    background: #242426;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sidebar { 
+    background: rgba(36, 36, 38, 0.7); 
+    backdrop-filter: blur(30px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.player { 
+    background: rgba(36, 36, 38, 0.85); 
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(35px);
+}
+
+.input, #search, .searchicon, .libinput, .toggle, .profile:hover, .song:hover, .entry:hover {
+    background: #2f2f32;
+    color: #fff;
+    border: 1px solid #3a3a3d;
+}
+
+.input:focus, #search:focus, .social:hover, .toggle:hover { 
+    border-color: #1DB954; 
+}
+
+.action, .libadd, .badge, .playbtn:hover { 
+    background: #1DB954; 
+    color: #000; 
+}
+.price, .link:hover, .plan:hover, .list li::before, #vol { 
+    color: #1DB954; 
+    accent-color: #1DB954; 
+}
+
+.subtext, .nav a, .subtitle, .txt, .artistinfo, .list li, .details p, .ctl, .libclose, .libdelete, .libempty {
+    color: #b3b3b3;
+}
+
+.nav a:hover, .active, .ctl:hover, .libclose:hover { 
+    color: #fff; 
+}
+
+.header {
+    background: #18181a;
+    width: 100%;
+}
+
+.social { 
+    background: transparent; 
+    border: 1px solid #3a3a3d; 
+    color: #fff; 
+}
+
+.exit { 
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    color: #fff; 
+}
+
+.exit:hover {
+    background: rgba(255, 77, 77, 0.15);
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+    transform: scale(1.05);
+}
+
+.playbtn, .premium { 
+    background: #fff; color: #000; 
+}
+
+#loginErrorMessage { 
+    color: #ff4d4d; 
+    background: rgba(255, 77, 77, 0.05); 
+    border-left: 4px solid #ff4d4d; 
+}
+
+.libdelete:hover { 
+    color: #ff4d4d; background: rgba(255, 77, 77, 0.1); 
+}
+
+.line { 
+    border-color: #3a3a3d; 
+}
+
+.playlistmenu { background: #242426; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+.menuitem { background: #2f2f32; color: #fff; }
+.menuitem:hover { background: #3a3a3d; }
+.menuclose { background: #1DB954; color: #000; }
+.add-to-playlist-button { background: rgba(255,255,255,0.1); color: #fff; }
+.add-to-playlist-button:hover { background: #1DB954; color: #000; }
+.libcreate {
+    width: 100%;
+    padding-left: 5px;
+}
+.playlist-song-row:hover { background: rgba(255,255,255,0.05); }
+.back-to-home-button { color: #b3b3b3; }
+.back-to-home-button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.remove-song-button { color: #b3b3b3; opacity: 0.6; }
+.remove-song-button:hover { color: #ff4d4d; background: rgba(255, 77, 77, 0.1); opacity: 1; }
+.playlist-song-number, .playlist-artist-name, .playlist-song-count { color: #b3b3b3; }
+.libitemname { cursor: pointer; }
+
+.apierror { color: #888; }

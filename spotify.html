@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark.css" id="theme">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body class="app">
+
+    <div class="sidebar">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Logo" class="small">
+        <nav class="nav">
+            <a href="#" class="active" onclick="goHome()"><span class="material-symbols-outlined nav-icon">home</span> Home</a>
+            <a href="#" onclick="document.getElementById('search').focus()"><span class="material-symbols-outlined nav-icon">search</span> Search</a>
+            <a href="#" onclick="openLibrary()"><span class="material-symbols-outlined nav-icon">queue_music</span> Library</a>
+        </nav>
+        <div class="playlists">
+            <p class="subtitle">YOUR PLAYLISTS</p>
+            <div id="sidebarplaylists" class="scrollbox"></div>
+            <div class="libcreate">
+                <input type="text" id="sidebarinput" class="libinput" placeholder="New playlist name...">
+                <button class="libadd" onclick="createPlaylist('sidebarinput')">+ Create</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="librarypanel" class="librarypanel">
+        <div class="libheader">
+            <h2 class="libtitle">Your Library</h2>
+            <button class="libclose" onclick="closeLibrary()">✕</button>
+        </div>
+        <div id="liblist" class="liblist scrollbox"></div>
+        <div class="libcreate">
+            <input type="text" id="panelinput" class="libinput" placeholder="New playlist name...">
+            <button class="libadd" onclick="createPlaylist('panelinput')">+ Create</button>
+        </div>
+    </div>
+    <div id="liboverlay" class="liboverlay" onclick="closeLibrary()"></div>
+
+    <main class="viewer">
+        <header class="header">
+            <h1 id="greetingMessage">...</h1>
+            <div class="searchbox">
+                <span class="searchicon material-symbols-outlined" onclick="document.getElementById('search').focus()">search</span>
+                <input type="text" id="search" placeholder="Search songs, artists..." onkeyup="searchSongs()">
+            </div>
+            <div class="account">
+                <button class="toggle material-symbols-outlined" id="togglebtn" onclick="toggleTheme()" title="Toggle Theme">dark_mode</button>
+                <button onclick="showPremiumModal()" class="premium">Premium</button>
+                <button onclick="logout()" class="exit">Log out</button>
+                <div class="profile">
+                    <span id="displayedUsername" class="name">User</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png" alt="Profile Avatar" class="avatar">
+                </div>
+            </div>
+        </header>
+
+        <div id="overlay" class="mask">
+            <div class="modal">
+                <button class="close" onclick="hidePremiumModal()">×</button>
+                <h2 class="maintitle">Choose your Premium plan</h2>
+                <div class="grid">
+                    <div class="plan">
+                        <h3 class="type">Mini</h3>
+                        <p class="price">₹7 / day</p>
+                        <ul class="list">
+                            <li>1 account on mobile</li>
+                            <li>30 songs to download</li>
+                        </ul>
+                        <button class="action">GET MINI</button>
+                    </div>
+                    <div class="plan best">
+                        <span class="badge">PRO</span>
+                        <h3 class="type">Individual</h3>
+                        <p class="price">₹119 / month</p>
+                        <ul class="list">
+                            <li>1 account on mobile</li>
+                            <li>Ad-free music listening</li>
+                        </ul>
+                        <button class="action">GET INDIVIDUAL</button>
+                    </div>
+                    <div class="plan">
+                        <h3 class="type">Family</h3>
+                        <p class="price">₹179 / month</p>
+                        <ul class="list">
+                            <li>Up to 6 accounts</li>
+                            <li>Ad-free experience</li>
+                        </ul>
+                        <button class="action">GET FAMILY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="maincontent" class="suggest">
+            <h2 class="topic" id="sectiontitle">Trending Now 🔥</h2>
+            <div id="albums" class="albums">
+                <div class="loader"></div>
+            </div>
+        </section>
+
+        <section id="playlistview" class="playlistview"></section>
+
+        <div class="player">
+            <div class="track">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Song Cover" class="thumb" id="playerCoverImage">
+                <div class="details">
+                    <h4 id="playerSongTitle">Select a song</h4>
+                    <p id="playerArtistName">—</p>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="ctl-group">
+                    <button class="ctl material-symbols-outlined" onclick="prevSong()">skip_previous</button>
+                    <button class="ctl playbtn material-symbols-outlined" id="play" onclick="togglePlay()">play_arrow</button>
+                    <button class="ctl material-symbols-outlined" onclick="nextSong()">skip_next</button>
+                </div>
+                <div class="progress-container">
+                    <span id="currentTimeDisplay" class="time-display current-time">0:00</span>
+                    <input type="range" id="progressSeekbar" min="0" max="100" value="0" step="0.1" oninput="seekSong()" class="seek-bar">
+                    <span id="totalDurationDisplay" class="time-display">0:00</span>
+                </div>
+            </div>
+            <div class="volume">
+                <span class="material-symbols-outlined">volume_up</span>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" oninput="changeVolume()">
+            </div>
+        </div>
+    </main>
+
+    <div id="menuoverlay" class="menuoverlay" onclick="hidePlaylistMenu()"></div>
+    <div id="playlistmenu" class="playlistmenu"></div>
+
+    <audio id="audio"></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>

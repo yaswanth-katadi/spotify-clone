@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark.css" id="theme">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body class="screen">
+
+    <button class="toggle material-symbols-outlined" id="togglebtn" onclick="toggleTheme()">dark_mode</button>
+
+    <div class="card">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify Logo"
+            class="logo">
+
+        <h1 class="heading">Log in to Spotify</h1>
+
+        <label for="usernameInput" class="label">Username</label>
+        <input type="text" id="usernameInput" placeholder="Pick a username" class="input" required>
+
+        <label for="emailInput" class="label">Email address</label>
+        <input type="email" id="emailInput" placeholder="example@gmail.com" class="input" required>
+
+        <label for="passwordInput" class="label">Password</label>
+        <input type="password" id="passwordInput" placeholder="Password" class="input" required>
+        
+        <div id="loginErrorMessage"></div>
+
+        <button class="action" onclick="login()">Log In</button>
+
+        <p class="subtext">OR</p>
+        
+        <button class="social">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" class="icon">
+            Continue with Google
+        </button>
+
+        <button class="social">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
+                alt="Facebook logo" class="icon">
+            Continue with Facebook
+        </button>
+
+        <hr class="line">
+
+        <p class="footer">Don't have an account? <a href="#" class="link">Sign up for Spotify</a></p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
